@@ -102,8 +102,7 @@ def do_lambda_form(expressions, env):
     formals = expressions.first
     validate_formals(formals)
     body = expressions.rest
-    result = LambdaProcedure(formals, body, env)
-    return result
+    return  LambdaProcedure(formals, body, env)
     # END PROBLEM 7
 
 def do_if_form(expressions, env):
