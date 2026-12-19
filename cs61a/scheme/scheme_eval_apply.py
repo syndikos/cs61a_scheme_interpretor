@@ -35,19 +35,15 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
         return SPECIAL_FORMS[first](rest, env)
     else:
         # BEGIN PROBLEM 3
-
         operator = scheme_eval(first, env)
-        # print(operator)
-        # assert isinstance(operator, Procedure), "operator must be procedure"
-        def eval(f):
+        def eval_helper(f):
             def h1(env):
                 def h2(expr):
                     return f(expr, env)
                 return h2
             return h1
-        args = map_link(eval(scheme_eval)(env), rest)
+        args = map_link(eval_helper(scheme_eval)(env), rest)
         return scheme_apply(operator, args, env)
-
         # END PROBLEM 3
 
 def scheme_apply(procedure, args, env):
