@@ -41,7 +41,6 @@ def do_define_form(expressions, env):
         last = expressions.rest.first
         env.bindings[signature] = scheme_eval(last, env)
         return signature
-
         # END PROBLEM 4
     elif isinstance(signature, Link) and scheme_symbolp(signature.first):
         # defining a named procedure e.g. (define (f x y) (+ x y))
@@ -135,15 +134,14 @@ def do_and_form(expressions, env):
     False
     """
     # BEGIN PROBLEM 12
-    first = expressions.first
-    rest = expressions.rest
-    if not expressions:
-        return "#t"
-    elif scheme_eval(first, env) == "#f":
-        return "#f"
+    if expressions is nil:
+        return True
+    elif len_link(expressions) == 1:
+        return scheme_eval(expressions.first, env)
+    elif is_scheme_false(scheme_eval(expressions.first, env)):
+        return False
     else:
-        return do_and_form(rest, env)
-
+        return do_and_form(expressions.rest, env)
     # END PROBLEM 12
 
 def do_or_form(expressions, env):
@@ -161,14 +159,12 @@ def do_or_form(expressions, env):
     6
     """
     # BEGIN PROBLEM 12
-    first = expressions.first
-    rest = expressions.rest
-    if not expressions:
-        return "#f"
-    elif scheme_eval(first, env) == "#t":
-        return "#t"
+    if expressions is nil:
+        return False
+    elif is_scheme_true(scheme_eval(expressions.first, env)) or len_link(expressions) == 1:
+        return scheme_eval(expressions.first, env)
     else:
-        return do_or_form(rest, env)
+        return do_or_form(expressions.rest, env)
     # END PROBLEM 12
 
 def do_cond_form(expressions, env):
