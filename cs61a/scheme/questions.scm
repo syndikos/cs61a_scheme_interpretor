@@ -8,8 +8,13 @@
 ;; Returns a list of two-element lists
 (define (enumerate s)
   ; BEGIN PROBLEM 14
-  'replace-this-line
+  (define (enum_helper lst n)
+        (if (null? lst) nil
+            (cons (list n (car lst))
+                  (enum_helper (cdr lst) (+ n 1))))
+      )
   ; END PROBLEM 14
+  (enum_helper s 0)
   )
 
 
@@ -18,9 +23,11 @@
 ;; Return the value for a key in a dictionary list
 (define (get dict key)
   ; BEGIN PROBLEM 15
-  'replace-this-line
+  (if (null? dict) #f
+      (if (eq? (caar dict) key) (cadar dict)
+          (get (cdr dict) key)
   ; END PROBLEM 15
-  )
+  )))
 
 ;; Return a dictionary list with a (key value) pair
 (define (set dict key val)
