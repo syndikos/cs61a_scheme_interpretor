@@ -159,12 +159,13 @@ def do_or_form(expressions, env):
     6
     """
     # BEGIN PROBLEM 12
-    if expressions is nil:
-        return False
-    elif is_scheme_true(scheme_eval(expressions.first, env)) or len_link(expressions) == 1:
-        return scheme_eval(expressions.first, env)
-    else:
+    if expressions is not nil:
+        first_val = scheme_eval(expressions.first, env)
+        if is_scheme_true(first_val) or  len_link(expressions) == 1:
+            return first_val
         return do_or_form(expressions.rest, env)
+    else:
+        return False
     # END PROBLEM 12
 
 def do_cond_form(expressions, env):
@@ -185,7 +186,7 @@ def do_cond_form(expressions, env):
         if is_scheme_true(test): # clause starts with a predicate which is true.
             # BEGIN PROBLEM 13
             if clause.rest == nil: # predicate has no result subexpression.
-                return test
+                return test        # when replace "==" with "is", program fails.
             elif len_link(clause.rest) == 1:
                 return scheme_eval(clause.rest.first, env)
             else:
