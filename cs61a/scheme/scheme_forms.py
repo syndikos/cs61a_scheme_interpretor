@@ -174,7 +174,7 @@ def do_cond_form(expressions, env):
     3
     """
     while expressions is not nil:
-        clause = expressions.first
+        clause = expressions.first #the first clause of cond, start with a predicate or else.
         validate_form(clause, 1)
         if clause.first == 'else':
             test = True
@@ -182,9 +182,16 @@ def do_cond_form(expressions, env):
                 raise SchemeError('else must be last')
         else:
             test = scheme_eval(clause.first, env)
-        if is_scheme_true(test):
+        if is_scheme_true(test): # clause starts with a predicate which is true.
             # BEGIN PROBLEM 13
-            "*** YOUR CODE HERE ***"
+            if clause.rest == nil: # predicate has no result subexpression.
+                return test
+            elif len_link(clause.rest) == 1:
+                return scheme_eval(clause.rest.first, env)
+            else:
+                return eval_all(clause.rest, env)
+        if expressions.rest is nil:
+                return None
             # END PROBLEM 13
         expressions = expressions.rest
 
