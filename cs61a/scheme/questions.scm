@@ -23,8 +23,10 @@
 ;; Return the value for a key in a dictionary list
 (define (get dict key)
   ; BEGIN PROBLEM 15
+  (define (is_in? dict key)
+      (eq? (caar dict) key))
   (if (null? dict) #f
-      (if (eq? (caar dict) key) (cadar dict)
+      (if (is_in? dict key) (cadar dict)
           (get (cdr dict) key)
   ; END PROBLEM 15
   )))
@@ -32,9 +34,14 @@
 ;; Return a dictionary list with a (key value) pair
 (define (set dict key val)
   ; BEGIN PROBLEM 15
-  'replace-this-line
+  (define (is_in? dict key)
+      (eq? (caar dict) key))
+  (if (null? dict) (list (list key val))
+      (if (is_in? dict key) (cons (list key val) (cdr dict))
+          (cons (car dict) (set (cdr dict) key val))
+          )
   ; END PROBLEM 15
-  )
+  ))
 
 ;; Problem 16
 
