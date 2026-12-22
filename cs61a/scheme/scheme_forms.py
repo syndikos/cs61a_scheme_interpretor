@@ -216,10 +216,16 @@ def make_let_frame(bindings, env):
         raise SchemeError('bad bindings list in let form')
     names = vals = nil
     # BEGIN OPTIONAL PROBLEM 1
-    "*** YOUR CODE HERE ***"
+    while bindings is not nil:
+        first = bindings.first
+        validate_form(first, 2, 2)
+        names = Link(first.first, names)
+        val = scheme_eval(first.rest.first, env)
+        vals = Link(val, vals)
+        validate_formals(names)
+        bindings = bindings.rest
     # END OPTIONAL PROBLEM 1
     return env.make_child_frame(names, vals)
-
 
 
 def do_quasiquote_form(expressions, env):
