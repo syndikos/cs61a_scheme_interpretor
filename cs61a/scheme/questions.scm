@@ -46,8 +46,17 @@
 ;; Problem 16
 
 ;; implement solution-code
+
 (define (solution-code problem solution)
   ; BEGIN PROBLEM 16
-  'replace-this-line
+  (define (rec-replace prob solu)
+        (if (null? prob) nil
+            (if (atom? (car prob))
+                (if (eq? (car prob) '_____)
+                    (cons solu (rec-replace (cdr prob) solu))
+                    (cons (car prob) (rec-replace (cdr prob) solu))) ;; recursively replace
+                (cons (rec-replace (car prob) solu) (rec-replace (cdr prob) solu)))))
+  (let ((prob (cddr problem)))
+    (cons (car problem) (cons (cadr problem) (rec-replace prob solution)))
   ; END PROBLEM 16
-  )
+  ))
