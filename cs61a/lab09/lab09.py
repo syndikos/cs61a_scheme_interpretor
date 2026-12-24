@@ -25,19 +25,15 @@ def calc_eval(exp):
             return eval_define(operands)
         else: # Call expressions
             op = calc_eval(operator)
-            # if not callable(op):
-            #     return calc_eval(op)
             return calc_apply(op, operands) # UPDATE THIS FOR Q2, what is type(operator)?
     elif exp in OPERATORS:   # Looking up procedures
         return OPERATORS[exp]
     elif isinstance(exp, int) or isinstance(exp, bool):   # Numbers and booleans
         return exp
-    elif exp in bindings.keys(): # CHANGE THIS CONDITION FOR Q4, where are variables stored?
+    elif exp in bindings: # CHANGE THIS CONDITION FOR Q4, where are variables stored?
         return bindings[exp] # UPDATE THIS FOR Q4, how do you access a variable?
 
 def calc_apply(op, args):
-    # print("calc_apply op:", op)
-    # print("calc_apply type:", type(op))
     return op(args)
 
 def floor_div(args):
@@ -87,18 +83,16 @@ def eval_and(expressions):
     >>> calc_eval(Link("and", nil))
     True
     """
-    if expressions is nil:
-        return True
-    args = expressions
-    while (args.rest is not nil):
-        first = calc_eval(args.first)
-        if first is scheme_f:
+    result = True
+    while expressions is not nil:
+        result = calc_eval(expressions.first)
+        if len_link(expressions) == 1 and result is scheme_t:
+            return result
+        if result is scheme_f:
             return False
-        args = args.rest
-    last = calc_eval(args.first)
-    if last is scheme_f:
-        return False
-    return last
+        expressions = expressions.rest
+    return result
+
 
 bindings = {}
 
@@ -119,8 +113,7 @@ def eval_define(expressions):
     """
     symbol = expressions.first
     assert isinstance(symbol, str), "symbol must be string"
-    # body = calc_eval(expressions.rest)
-    bindings[symbol] = expressions.rest
+    bindings[symbol] = calc_eval(expressions.rest.first)
     return symbol
 
 OPERATORS = { "//": floor_div, "+": addition, "-": subtraction, "*": multiplication, "/": division }
