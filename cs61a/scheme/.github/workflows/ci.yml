@@ -1,0 +1,63 @@
+name: Python CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Pyrefly
+        uses: pyrefly-org/pyrefly@main
+        with:
+          python-version: "3.14"
+
+
+test:
+  runs-on: ubuntu-latest
+
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.14"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+
+    - name: Run tests
+      run: |
+        # Replace with your actual test command
+        python3 ok -q 01 --local
+        python3 ok -q 02 --local
+        python3 ok -q 03 --local
+        python3 ok -q 04 --local
+        python3 ok -q 05 --local
+        python3 ok -q 06 --local
+        python3 ok -q 06 --local
+        python3 ok -q 07 --local
+        python3 ok -q 08 --local
+        python3 ok -q 09 --local
+        python3 ok -q 010 --local
+        python3 ok -q 011 --local
+        python3 ok -q 012 --local
+        python3 ok -q 013 --local
+        python3 ok -q 014 --local
+        python3 ok -q 015 --local
+        python3 ok -q 016 --local
+        python3 ok -q EC1 --local
+        python3 ok -q EC2 --local
