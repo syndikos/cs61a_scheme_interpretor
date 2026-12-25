@@ -1,10 +1,11 @@
-
 from unicodedata import lookup
 
 from link import *
 
+
 class SchemeError(Exception):
     """Exception indicating an error in a Scheme program."""
+
 
 ################
 # Environments #
@@ -34,12 +35,11 @@ class Frame:
         if symbol in self.bindings:
             return self.bindings[symbol]
         elif self.parent:
-            return self.parent.lookup(symbol) #forget return in the first time.
+            return self.parent.lookup(symbol)  #forget return in the first time.
         else:
-           raise SchemeError('unknown identifier: {0}'.format(symbol))
+            raise SchemeError('unknown identifier: {0}'.format(symbol))
 
-
-    def make_child_frame(self, formals, vals):
+    def make_child_frame(self, formals, vals) -> Frame:
         """Return a new local frame whose parent is SELF, in which the symbols
         in a Scheme list of formal parameters FORMALS are bound to the Scheme
         values in the Scheme list VALS. Both FORMALS and VALS are represented
@@ -55,23 +55,20 @@ class Frame:
             raise SchemeError('Incorrect number of arguments to function call')
         # BEGIN PROBLEM 8
         result = Frame(self)
+
         def link_to_list(expr):
             if not expr:
                 return []
             return [expr.first] + link_to_list(expr.rest)
+
         formals_list = link_to_list(formals)
         vals_list = link_to_list(vals)
         for i, item in enumerate(formals_list):
             value = vals_list[i]
             result.define(item, value)
         return result
-        # first_f, rest_f = formals.first, formals.rest
-        # first_v, rest_v = vals.first, vals.rest
-        # if not rest_f:
-        #     result.define(first_f, first_v)
-        #     return result
-
         # END PROBLEM 8
+
 
 ##############
 # Procedures #
@@ -79,6 +76,7 @@ class Frame:
 
 class Procedure:
     """The the base class for all Procedure classes."""
+
 
 class BuiltinProcedure(Procedure):
     """A Scheme procedure defined as a Python function."""
@@ -90,6 +88,7 @@ class BuiltinProcedure(Procedure):
 
     def __str__(self):
         return '#[{0}]'.format(self.name)
+
 
 class LambdaProcedure(Procedure):
     """A procedure defined by a lambda expression or a define form."""
@@ -113,6 +112,7 @@ class LambdaProcedure(Procedure):
     def __repr__(self):
         return 'LambdaProcedure({0}, {1}, {2})'.format(
             repr(self.formals), repr(self.body), repr(self.env))
+
 
 class MuProcedure(Procedure):
     """A procedure defined by a mu expression, which has dynamic scope.

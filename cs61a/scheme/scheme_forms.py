@@ -14,7 +14,7 @@ from scheme_builtins import *
 # initial identifying symbol (if, lambda, quote, ...). Its second argument is
 # the environment in which the form is to be evaluated.
 
-def do_define_form(expressions, env):
+def do_define_form(expressions: Link, env):
     """Evaluate a define form.
     >>> env = create_global_frame()
     >>> do_define_form(read_line("(x 2)"), env) # evaluating (define x 2)
@@ -219,7 +219,8 @@ def make_let_frame(bindings, env):
     while bindings is not nil:
         first = bindings.first
         validate_form(first, 2, 2)
-        names = Link(first.first, names)
+        name = first.first
+        names = Link(name, names)
         val = scheme_eval(first.rest.first, env)
         vals = Link(val, vals)
         validate_formals(names)
